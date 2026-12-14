@@ -4,7 +4,7 @@ import { droneProjects } from '../data/portfolio';
 export default function Aerial({ onSelect }) {
   return (
     <>
-      <section className="intro section-shell" data-reveal>
+      <section id="identidade" className="intro section-shell" data-reveal>
         <div>
           <p className="section-kicker">Identidade</p>
           <h2>Um portfólio feito para valorizar cada imagem.</h2>

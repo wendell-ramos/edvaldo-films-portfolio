@@ -111,11 +111,10 @@ export const timeline = [
   ['04', 'Entrega', 'Vídeo final, versões verticais, ajustes combinados e arquivos prontos para publicar.'],
 ];
 
-export const stats = [
-  ['Reels', 'conteúdo vertical'],
-  ['Drone', 'captação aérea 4K'],
-  ['Ads', 'comerciais para marcas'],
-];
+export const opening = {
+  video: './media/abertura.mp4',
+  poster: './media/abertura.jpg',
+};
 
 export const filters = ['Todos', 'Reels', 'Comerciais', 'Lifestyle'];
 
