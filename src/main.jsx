@@ -205,7 +205,6 @@ function App() {
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [selectedProject, setSelectedProject] = useState(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50 });
   const heroVideoRef = useRef(null);
   const progress = useScrollProgress();
 
@@ -225,23 +224,9 @@ function App() {
     }
   }, [isPlaying]);
 
-  function handlePointerMove(event) {
-    const x = Math.round((event.clientX / window.innerWidth) * 100);
-    const y = Math.round((event.clientY / window.innerHeight) * 100);
-    setSpotlight({ x, y });
-  }
-
   return (
-    <main
-      style={{
-        '--scroll-progress': progress,
-        '--spot-x': `${spotlight.x}%`,
-        '--spot-y': `${spotlight.y}%`,
-      }}
-      onPointerMove={handlePointerMove}
-    >
+    <main style={{ '--scroll-progress': progress }}>
       <div className="scroll-progress" aria-hidden="true" />
-      <div className="spotlight" aria-hidden="true" />
 
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Início - Edvaldo Films">

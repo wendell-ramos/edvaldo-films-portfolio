@@ -1,5 +1,6 @@
 :root {
-  color: #f8f4ec;
+  --accent: #f8f4ec;
+  color: var(--accent);
   background: #0d0d0d;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -20,20 +21,6 @@ body {
   min-width: 320px;
   margin: 0;
   background: #0d0d0d;
-}
-
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  content: "";
-  opacity: 0.05;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
-  background-size: 4px 4px;
-  mix-blend-mode: screen;
 }
 
 a {
@@ -58,21 +45,8 @@ a {
   z-index: 90;
   width: calc(var(--scroll-progress) * 100%);
   height: 3px;
-  background: linear-gradient(90deg, #b9ff3f, #ffffff);
-  box-shadow: 0 0 20px rgba(185, 255, 63, 0.58);
-}
-
-.spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at var(--spot-x) var(--spot-y),
-    rgba(185, 255, 63, 0.1),
-    transparent 28rem
-  );
-  mix-blend-mode: screen;
+  background: var(--accent);
+  box-shadow: 0 0 20px rgba(248, 244, 236, 0.58);
 }
 
 .site-header {
@@ -130,7 +104,7 @@ nav a::after {
   left: 0;
   height: 2px;
   content: "";
-  background: #b9ff3f;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 240ms ease;
@@ -189,7 +163,7 @@ nav a:focus-visible::after {
   align-items: center;
   gap: 8px;
   margin: 0 0 18px;
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0;
@@ -223,7 +197,7 @@ h1 {
 }
 
 .slogan-title i {
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 0.68em;
   font-style: normal;
   font-weight: 400;
@@ -268,9 +242,9 @@ h1 {
 }
 
 .primary-button {
-  background: #b9ff3f;
+  background: var(--accent);
   color: #101010;
-  border-color: #b9ff3f;
+  border-color: var(--accent);
 }
 
 .ghost-button {
@@ -309,8 +283,8 @@ h1 {
   justify-content: center;
   gap: 8px;
   border-bottom: 1px solid rgba(248, 244, 236, 0.14);
-  background: rgba(185, 255, 63, 0.1);
-  color: #b9ff3f;
+  background: rgba(248, 244, 236, 0.1);
+  color: var(--accent);
   font-size: 0.86rem;
   font-weight: 900;
 }
@@ -360,9 +334,9 @@ h1 {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  border-top: 1px solid rgba(185, 255, 63, 0.34);
-  border-bottom: 1px solid rgba(185, 255, 63, 0.34);
-  background: #b9ff3f;
+  border-top: 1px solid rgba(248, 244, 236, 0.34);
+  border-bottom: 1px solid rgba(248, 244, 236, 0.34);
+  background: var(--accent);
   color: #0b0b0b;
 }
 
@@ -506,7 +480,7 @@ h1 {
 }
 
 .aerial-overlay span {
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 0.76rem;
   font-weight: 900;
 }
@@ -574,11 +548,11 @@ h1 {
   width: 54px;
   height: 54px;
   place-items: center;
-  border: 1px solid rgba(185, 255, 63, 0.62);
+  border: 1px solid rgba(248, 244, 236, 0.62);
   border-radius: 50%;
   content: "→";
   background: #101010;
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 1.4rem;
   transform: translate(-50%, -50%);
 }
@@ -611,7 +585,7 @@ h1 {
 }
 
 .making-grid figcaption span {
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 0.76rem;
   font-weight: 900;
 }
@@ -649,9 +623,9 @@ h1 {
 .filter-bar button.is-active,
 .filter-bar button:hover,
 .filter-bar button:focus-visible {
-  background: #b9ff3f;
+  background: var(--accent);
   color: #101010;
-  border-color: #b9ff3f;
+  border-color: var(--accent);
 }
 
 .project-grid {
@@ -744,7 +718,7 @@ h1 {
 }
 
 .project-info span {
-  color: #b9ff3f;
+  color: var(--accent);
   font-weight: 900;
 }
 
@@ -783,7 +757,7 @@ h1 {
 
 .stills-heading .section-kicker {
   grid-column: 1 / -1;
-  color: #527c00;
+  color: #494949;
 }
 
 .stills-heading h2 {
@@ -849,7 +823,7 @@ h1 {
 }
 
 .still-frame figcaption span {
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 0.72rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -882,7 +856,7 @@ h1 {
 }
 
 .service-card:hover {
-  border-color: rgba(245, 201, 95, 0.52);
+  border-color: rgba(248, 244, 236, 0.52);
   background: #1e1e1e;
   transform: translateY(-6px);
 }
@@ -893,7 +867,7 @@ h1 {
   height: 52px;
   margin-bottom: 34px;
   place-items: center;
-  background: #b9ff3f;
+  background: var(--accent);
   color: #101010;
 }
 
@@ -925,7 +899,7 @@ h1 {
 .timeline span {
   display: inline-flex;
   margin-bottom: 56px;
-  color: #b9ff3f;
+  color: var(--accent);
   font-size: 0.82rem;
   font-weight: 900;
 }
@@ -948,7 +922,7 @@ h1 {
 }
 
 .contact .section-kicker {
-  color: #8f671a;
+  color: #494949;
 }
 
 .contact-inner {
@@ -998,7 +972,7 @@ h1 {
 
 .site-footer a:hover,
 .site-footer a:focus-visible {
-  color: #b9ff3f;
+  color: var(--accent);
 }
 
 .floating-brief {
@@ -1092,7 +1066,7 @@ h1 {
 .modal-copy li svg {
   flex: 0 0 auto;
   margin-top: 3px;
-  color: #b9ff3f;
+  color: var(--accent);
 }
 
 .close-modal {
