@@ -3,16 +3,17 @@ export const youtubeUrl = 'https://www.youtube.com/@edvaldocordeiro11';
 
 export const projects = [
   {
-    title: 'Comunicação corporativa',
-    type: 'Vídeo corporativo',
-    category: 'Reels',
+    title: 'Horizonte urbano',
+    type: 'Captação aérea',
+    category: 'Drone',
     year: '2026',
-    duration: '40s',
-    video: './media/reel-financeiro.mp4',
-    poster: './media/reel-financeiro.jpg',
+    duration: '1min 02s',
+    video: './media/aereo-litoral.mp4',
+    poster: './media/aereo-litoral.jpg',
+    orientation: 'landscape',
     description:
-      'Conteúdo profissional para apresentar ideias com clareza, fortalecer a credibilidade e aproximar a marca do público.',
-    result: 'Captação dirigida, edição vertical e legendas para comunicação institucional nas redes.',
+      'Movimentos amplos sobre litoral, arquitetura e espaços urbanos para apresentar destinos com escala.',
+    result: 'Imagens aéreas horizontais para comerciais, turismo, eventos, campanhas e filmes institucionais.',
   },
   {
     title: 'Comercial automotivo',
@@ -25,6 +26,18 @@ export const projects = [
     description:
       'Produção voltada à estética automotiva, destacando acabamento, transformação e qualidade do serviço.',
     result: 'Vídeo comercial para valorizar o trabalho, fortalecer a marca e atrair novos clientes.',
+  },
+  {
+    title: 'Comunicação corporativa',
+    type: 'Vídeo corporativo',
+    category: 'Reels',
+    year: '2026',
+    duration: '40s',
+    video: './media/reel-financeiro.mp4',
+    poster: './media/reel-financeiro.jpg',
+    description:
+      'Conteúdo profissional para apresentar ideias com clareza, fortalecer a credibilidade e aproximar a marca do público.',
+    result: 'Captação dirigida, edição vertical e legendas para comunicação institucional nas redes.',
   },
   {
     title: 'Publi Monster | Setup gamer',
@@ -49,22 +62,6 @@ export const projects = [
     description:
       'Reel profissional com fala direta, cenário planejado e enquadramento limpo para transmitir conhecimento.',
     result: 'Conteúdo vertical com legendas, pensado para construir autoridade e presença digital.',
-  },
-];
-
-export const droneProjects = [
-  {
-    title: 'Horizonte urbano',
-    type: 'Captação aérea',
-    category: 'Drone',
-    year: '2026',
-    duration: '1min 02s',
-    video: './media/aereo-litoral.mp4',
-    poster: './media/aereo-litoral.jpg',
-    orientation: 'landscape',
-    description:
-      'Movimentos amplos sobre litoral, arquitetura e espaços urbanos para apresentar destinos com escala.',
-    result: 'Imagens aéreas horizontais para comerciais, turismo, eventos, campanhas e filmes institucionais.',
   },
   {
     title: 'Território e propriedade',
@@ -122,7 +119,7 @@ export const opening = {
   poster: './media/abertura.jpg',
 };
 
-export const filters = ['Todos', 'Reels', 'Comerciais', 'Lifestyle'];
+export const filters = ['Todos', 'Reels', 'Comerciais', 'Lifestyle', 'Drone'];
 
 export const stills = [
   {

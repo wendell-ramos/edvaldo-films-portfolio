@@ -1,15 +1,3 @@
-@media (min-width: 1101px) {
-  .aerial-heading {
-    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
-    gap: 52px;
-    align-items: start;
-  }
-
-  .aerial-heading > p {
-    margin-top: 36px;
-  }
-}
-
 @media (max-height: 750px), (max-width: 1100px) {
   .slogan-title { font-size: 7rem; }
 }
@@ -42,35 +30,6 @@
   .profile-link { font-size: 0.69rem; }
 }
 
-@media (min-width: 901px) {
-  .project-modal {
-    height: min(760px, calc(100vh - 44px));
-    overflow: hidden;
-  }
-
-  .project-modal > video {
-    height: 100%;
-    min-height: 0;
-    max-height: none;
-  }
-
-  .project-modal .modal-copy {
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-  }
-
-  .project-modal.is-landscape .modal-copy {
-    padding-inline: clamp(28px, 3vw, 40px);
-  }
-
-  .project-modal.is-landscape .modal-copy h2 {
-    font-size: 2.4rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -83,31 +42,19 @@
 }
 
 @media (max-width: 1100px) {
-  .project-grid,
   .timeline,
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .project-card:nth-child(odd) {
-    border-left: 0;
   }
 }
 
 @media (max-width: 900px) {
   .contact-inner,
-  .project-modal,
-  .project-modal.is-landscape,
-  .aerial-heading,
   .making-heading {
     grid-template-columns: 1fr;
   }
 
   .stills-heading {
-    grid-template-columns: 1fr;
-  }
-
-  .aerial-grid {
     grid-template-columns: 1fr;
   }
 
@@ -117,25 +64,6 @@
 
   .making-grid::after {
     transform: translate(-50%, -50%) rotate(90deg);
-  }
-
-  .aerial-card + .aerial-card {
-    border-top: 1px solid rgba(248, 244, 236, 0.16);
-    border-left: 0;
-  }
-
-  .project-card + .project-card {
-    border-left: 0;
-    border-top: 1px solid rgba(248, 244, 236, 0.14);
-  }
-
-  .project-card,
-  .project-card video {
-    min-height: 500px;
-  }
-
-  .project-modal > video {
-    min-height: 300px;
   }
 }
 
@@ -164,7 +92,6 @@
     width: 100%;
   }
 
-  .project-grid,
   .timeline,
   .service-grid {
     grid-template-columns: 1fr;
@@ -177,13 +104,5 @@
 
   .still-frame.is-featured {
     grid-row: auto;
-  }
-
-  .project-info {
-    padding: 22px;
-  }
-
-  .modal-backdrop {
-    padding: 10px;
   }
 }

@@ -1,91 +1,133 @@
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  background: rgba(0, 0, 0, 0.78);
-  animation: fadeIn 180ms ease both;
+html:has(.project-modal[open]) {
+  overflow: hidden;
 }
 
 .project-modal {
-  position: relative;
-  width: min(1060px, 100%);
-  min-width: 0;
-  max-height: min(760px, calc(100vh - 44px));
-  overflow: auto;
-  border: 1px solid rgba(248, 244, 236, 0.2);
-  background: #101010;
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.46);
-}
-
-.project-modal {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  background: var(--surface);
+  color: var(--ivory);
+  border: 1px solid var(--line);
+  padding: 0;
+  width: min(880px, 94vw);
+  height: min(840px, 92dvh);
+  overflow: hidden;
 }
 
 .project-modal.is-landscape {
-  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  width: min(1320px, 96vw);
+  height: min(680px, 92dvh);
 }
 
-.project-modal > video {
+.project-modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: fadeIn 180ms ease;
+}
+
+.project-modal::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+.player-toolbar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 12px 6px 22px;
+}
+
+.player-toolbar span {
+  margin-right: auto;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.player-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.player-toolbar button:hover { color: var(--accent); }
+
+.player-toolbar button:last-child {
+  margin-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.player-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.is-landscape .player-body {
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+}
+
+.player-body video {
   width: 100%;
   height: 100%;
-  min-height: 540px;
-  max-height: min(760px, calc(100vh - 44px));
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
-  background: #050505;
+  background: black;
 }
 
 .modal-copy {
   min-width: 0;
-  padding: clamp(28px, 5vw, 54px);
-}
-
-.modal-copy h2 {
-  margin-bottom: 18px;
-  font-size: min(var(--heading), 3rem);
-  line-height: 0.95;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 36px 28px;
+  outline-offset: -3px;
   overflow-wrap: anywhere;
 }
 
-.modal-copy p:not(.section-kicker),
-.modal-copy li {
-  color: rgba(248, 244, 236, 0.7);
-  line-height: 1.65;
+.modal-copy h2 {
+  margin-bottom: 20px;
+  font-size: 2.5rem;
 }
 
-.modal-copy ul {
-  display: grid;
-  gap: 12px;
-  padding: 0;
-  margin: 28px 0;
-  list-style: none;
+.modal-copy p:not(.section-kicker) {
+  color: var(--muted);
+  line-height: 1.6;
 }
 
-.modal-copy li {
-  display: flex;
-  gap: 10px;
+.modal-copy footer {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 0.82rem;
 }
 
-.modal-copy li svg {
-  flex: 0 0 auto;
-  margin-top: 3px;
-  color: var(--accent);
+@media (max-width: 760px) and (orientation: portrait) {
+  .project-modal, .project-modal.is-landscape {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+  }
+
+  .project-modal .player-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 60% minmax(0, 1fr);
+  }
+
+  .is-landscape .player-body {
+    grid-template-rows: min(56.25vw, 54%) minmax(0, 1fr);
+  }
 }
 
-.close-modal {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid rgba(248, 244, 236, 0.2);
-  background: rgba(0, 0, 0, 0.58);
-  color: #ffffff;
-  cursor: pointer;
+@media (max-width: 760px) {
+  .modal-copy { padding: 20px; }
+  .modal-copy h2 { font-size: 2rem; }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .is-landscape .player-body { grid-template-columns: 3fr 2fr; }
 }

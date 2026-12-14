@@ -1,73 +1,92 @@
-import { useMemo, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { filters, projects } from '../data/portfolio';
+import ProjectModal from './ProjectModal';
 
-export default function Projects({ onSelect }) {
-  const [activeFilter, setActiveFilter] = useState('Todos');
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'Todos') return projects;
-    return projects.filter((project) => project.category === activeFilter);
-  }, [activeFilter]);
+function Film({ project, featured, onOpen }) {
+  const video = useRef(null);
+
+  function preview(event) {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    video.current.play().catch(() => {});
+  }
+
+  function reset() {
+    if (!video.current.paused || video.current.currentTime) {
+      video.current.pause();
+      video.current.load();
+    }
+  }
 
   return (
-    <section className="work-section" id="works">
-      <div className="section-shell section-heading" data-reveal>
-        <p className="section-kicker">Portfólio</p>
-        <h2>Projetos em destaque</h2>
-        <div className="filter-bar" aria-label="Filtro de projetos">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              className={activeFilter === filter ? 'is-active' : ''}
-              type="button"
-              onClick={() => setActiveFilter(filter)}
-            >
-              {filter}
+    <button
+      type="button"
+      className={project.orientation === 'landscape' ? 'film film-wide' : 'film'}
+      aria-label={`Assistir: ${project.title}`}
+      aria-haspopup="dialog"
+      onPointerEnter={preview}
+      onPointerLeave={reset}
+      onClick={() => {
+        reset();
+        onOpen();
+      }}
+    >
+      <span className="film-image">
+        <video
+          ref={video}
+          src={project.video}
+          poster={project.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        />
+        <span className="film-play"><Play size={16} fill="currentColor" aria-hidden="true" /></span>
+        <span className="film-duration">{project.duration}</span>
+      </span>
+      <span className="film-caption">
+        <span className="film-type">{project.type}</span>
+        <strong>{project.title}</strong>
+        {featured && <span className="film-description">{project.description}</span>}
+      </span>
+    </button>
+  );
+}
+
+export default function Projects() {
+  const [filter, setFilter] = useState('Todos');
+  const [index, setIndex] = useState(null);
+  const films = filter === 'Todos' ? projects : projects.filter((film) => film.category === filter);
+
+  return (
+    <section className="work-section section-shell" id="works" aria-labelledby="works-title">
+      <div className="work-heading">
+        <div>
+          <p className="section-kicker">Portfólio</p>
+          <h2 id="works-title">Filmes selecionados</h2>
+        </div>
+        <div className="filter-bar" role="group" aria-label="Filtro de filmes">
+          {filters.map((name) => (
+            <button key={name} type="button" aria-pressed={name === filter} onClick={() => setFilter(name)}>
+              {name}
             </button>
           ))}
         </div>
       </div>
-
-      <div className="project-grid">
-        {filteredProjects.map((project, index) => (
-          <article
-            className="project-card is-visible"
-            key={project.title}
-            data-reveal
-            style={{ '--delay': `${index * 90}ms` }}
-          >
-            <button type="button" onClick={() => onSelect(project)}>
-              <video
-                src={project.video}
-                poster={project.poster}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={`Trecho do projeto ${project.title}`}
-                onMouseEnter={(event) => event.currentTarget.play()}
-                onMouseLeave={(event) => {
-                  event.currentTarget.pause();
-                  event.currentTarget.currentTime = 0;
-                }}
-              />
-              <span className="play-badge">
-                <Play size={18} fill="currentColor" aria-hidden="true" />
-                Ver case
-              </span>
-              <div className="project-info">
-                <span>0{index + 1}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <footer>
-                  <small>{project.type}</small>
-                  <small>{project.duration}</small>
-                </footer>
-              </div>
-            </button>
-          </article>
+      <div className="film-grid" key={filter}>
+        {films.map((project, position) => (
+          <Film project={project} featured={films.length === 1} key={project.video} onOpen={() => setIndex(position)} />
         ))}
       </div>
+      {index !== null && (
+        <ProjectModal
+          films={films}
+          index={index}
+          onStep={(step) => setIndex((current) => (current + step + films.length) % films.length)}
+          onClose={() => setIndex(null)}
+        />
+      )}
     </section>
   );
 }
