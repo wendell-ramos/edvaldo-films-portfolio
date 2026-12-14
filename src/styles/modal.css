@@ -45,12 +45,12 @@
 
 .modal-copy h2 {
   margin-bottom: 18px;
-  font-size: clamp(2rem, 4vw, 4rem);
+  font-size: min(var(--heading), 3rem);
   line-height: 0.95;
   overflow-wrap: anywhere;
 }
 
-.modal-copy p,
+.modal-copy p:not(.section-kicker),
 .modal-copy li {
   color: rgba(248, 244, 236, 0.7);
   line-height: 1.65;

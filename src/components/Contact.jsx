@@ -1,4 +1,4 @@
-import { ArrowUpRight, Instagram, MapPin, MousePointer2, Youtube } from 'lucide-react';
+import { ArrowUpRight, Instagram, MapPin, Youtube } from 'lucide-react';
 import { instagramUrl, youtubeUrl } from '../data/portfolio';
 
 export default function Contact() {
@@ -42,11 +42,6 @@ export default function Contact() {
           <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </footer>
-
-      <aside className="floating-brief" aria-label="Resumo rápido do projeto">
-        <MousePointer2 size={16} aria-hidden="true" />
-        <span>Edvaldo Films | Drone, Reels e Comerciais | @edvaldofilms</span>
-      </aside>
     </>
   );
 }

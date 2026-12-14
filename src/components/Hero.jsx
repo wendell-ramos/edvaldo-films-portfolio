@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Instagram, Pause, Play, Sparkles, Youtube } from 'lucide-react';
+import { Instagram, Pause, Play, Youtube } from 'lucide-react';
 import { droneProjects, instagramUrl, logo, stats, youtubeUrl } from '../data/portfolio';
 
 export default function Hero() {
@@ -45,8 +45,7 @@ export default function Hero() {
 
         <div className="hero-content" data-reveal>
           <p className="eyebrow">
-            <Sparkles size={16} aria-hidden="true" />
-            Drone • Reels • Comerciais • Lifestyle
+            Produtora audiovisual · João Pessoa, PB
           </p>
           <h1 className="slogan-title">
             <span>Criar</span>
@@ -62,7 +61,7 @@ export default function Hero() {
           </p>
           <div className="hero-actions">
             <a className="primary-button magnetic" href="#works">
-              <Play size={18} aria-hidden="true" />
+              <Play fill="currentColor" size={16} aria-hidden="true" />
               Ver trabalhos
             </a>
             <a

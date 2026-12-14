@@ -1,6 +1,6 @@
 .stills-section {
-  padding: 104px 0;
-  background: #f1eee6;
+  padding: var(--spacing) 0;
+  background: var(--ivory);
   color: #111111;
 }
 
@@ -14,14 +14,14 @@
 
 .stills-heading .section-kicker {
   grid-column: 1 / -1;
-  color: #494949;
+  color: #77561c;
 }
 
 .stills-heading h2 {
   max-width: 860px;
   margin-bottom: 0;
-  font-size: clamp(2.6rem, 6vw, 6rem);
-  line-height: 0.9;
+  font-size: var(--heading);
+  line-height: 1;
 }
 
 .stills-heading > p {
@@ -92,7 +92,7 @@
 }
 
 .services {
-  padding: 80px 0 36px;
+  padding: var(--spacing) 0 36px;
 }
 
 .service-grid {
@@ -105,7 +105,7 @@
   min-height: 272px;
   padding: 28px;
   border: 1px solid rgba(248, 244, 236, 0.16);
-  background: #171717;
+  background: var(--surface);
   transition:
     transform 220ms ease,
     border-color 220ms ease,
@@ -113,7 +113,7 @@
 }
 
 .service-card:hover {
-  border-color: rgba(248, 244, 236, 0.52);
+  border-color: var(--accent);
   background: #1e1e1e;
   transform: translateY(-6px);
 }
@@ -124,12 +124,13 @@
   height: 52px;
   margin-bottom: 34px;
   place-items: center;
-  background: var(--accent);
-  color: #101010;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
 }
 
 .service-card h3 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
 }
 
 .service-card p {
@@ -155,14 +156,14 @@
 
 .timeline span {
   display: inline-flex;
-  margin-bottom: 56px;
+  margin-bottom: 32px;
   color: var(--accent);
   font-size: 0.82rem;
   font-weight: 900;
 }
 
 .timeline h3 {
-  font-size: 1.4rem;
+  font-size: 1.75rem;
 }
 
 .timeline p {
@@ -173,13 +174,9 @@
 .contact {
   position: relative;
   z-index: 2;
-  padding: 86px 0;
-  background: #f8f4ec;
-  color: #101010;
-}
-
-.contact .section-kicker {
-  color: #494949;
+  padding: var(--spacing) 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
 
 .contact-inner {
@@ -189,19 +186,26 @@
   align-items: center;
 }
 
-.contact p {
-  color: rgba(16, 16, 16, 0.66);
+.contact p:not(.section-kicker) {
+  margin: 20px 0 0;
+  color: var(--muted);
 }
 
 .contact-actions {
-  align-content: start;
+  flex-direction: column;
 }
 
 .contact-actions a,
 .contact-actions span {
   justify-content: flex-start;
-  border-color: rgba(16, 16, 16, 0.18);
-  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding-inline: 0;
+}
+
+.contact-actions svg,
+.contact-actions a:hover {
+  color: var(--accent);
 }
 
 .site-footer {
@@ -213,7 +217,7 @@
   gap: 7px;
   padding: 22px clamp(18px, 4vw, 64px);
   border-top: 1px solid rgba(248, 244, 236, 0.12);
-  background: #0d0d0d;
+  background: var(--ink);
   color: rgba(248, 244, 236, 0.54);
   font-size: 0.82rem;
 }
@@ -230,21 +234,4 @@
 .site-footer a:hover,
 .site-footer a:focus-visible {
   color: var(--accent);
-}
-
-.floating-brief {
-  position: fixed;
-  right: clamp(16px, 3vw, 34px);
-  bottom: 20px;
-  z-index: 22;
-  display: inline-flex;
-  max-width: min(360px, calc(100% - 32px));
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid rgba(248, 244, 236, 0.18);
-  background: rgba(13, 13, 13, 0.72);
-  color: rgba(248, 244, 236, 0.8);
-  font-size: 0.86rem;
-  backdrop-filter: blur(14px);
 }
