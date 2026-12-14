@@ -1,28 +1,98 @@
+import { useEffect, useRef, useState } from 'react';
+import { ChevronsLeftRight, Pause, Play } from 'lucide-react';
 import { behindScenes } from '../data/portfolio';
 
+const views = [
+  ['Bastidor', 100],
+  ['Comparar', 50],
+  ['Resultado', 0],
+];
+
 export default function BehindScenes() {
+  const stage = useRef(null);
+  const [split, setSplit] = useState(50);
+  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+    });
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || !playing) return;
+    const [camera, film] = stage.current.querySelectorAll('video');
+    let active = true;
+    Promise.all([camera.play(), film.play()]).catch(() => {
+      if (active) setPlaying(false);
+    });
+
+    function alignClips() {
+      if (Math.abs(camera.currentTime - film.currentTime) > 0.15 && film.readyState >= 2) {
+        film.currentTime = camera.currentTime;
+      }
+    }
+
+    camera.addEventListener('timeupdate', alignClips);
+    return () => {
+      active = false;
+      camera.removeEventListener('timeupdate', alignClips);
+      camera.pause();
+      film.pause();
+    };
+  }, [visible, playing]);
+
+  const action = playing ? 'Pausar comparação' : 'Reproduzir comparação';
+
   return (
-    <section className="making-section">
-      <div className="section-shell making-heading" data-reveal>
-        <div>
-          <p className="section-kicker">Por trás da câmera</p>
-          <h2>Do bastidor ao frame final.</h2>
+    <section className="making-section" id="bastidores" aria-labelledby="making-title">
+      <div className="section-shell">
+        <div className="making-heading" data-reveal>
+          <div>
+            <p className="section-kicker">Por trás da câmera</p>
+            <h2 id="making-title">Do bastidor ao filme.</h2>
+          </div>
+          <p>
+            Na areia, a câmera acompanha os passos do casal. No filme, a história
+            começa quando as mãos se encontram.
+          </p>
         </div>
-        <p>
-          Direção, movimento e intenção antes da imagem pronta. Dois olhares
-          sobre a mesma cena.
-        </p>
-      </div>
-      <div className="making-grid section-shell">
-        {behindScenes.map((clip, index) => (
-          <figure key={clip.video} data-reveal style={{ '--delay': `${index * 120}ms` }}>
-            <video src={clip.video} poster={clip.poster} autoPlay muted loop playsInline preload="metadata" />
-            <figcaption>
-              <span>0{index + 1}</span>
-              <strong>{clip.label}</strong>
-            </figcaption>
-          </figure>
-        ))}
+        <div className="comparison" ref={stage} style={{ '--split': split + '%' }}>
+          {behindScenes.map((clip) => (
+            <video key={clip.video} src={clip.video} poster={clip.poster}
+              aria-label={clip.label} muted loop playsInline preload="none" />
+          ))}
+          <input
+            type="range"
+            min="0"
+            max="100"
+            aria-label="Divisão entre bastidor e resultado"
+            aria-valuetext={`${split}% bastidor, ${100 - split}% resultado`}
+            value={split}
+            onChange={(event) => setSplit(event.target.valueAsNumber)}
+          />
+          <div className="divider" aria-hidden="true">
+            <ChevronsLeftRight size={24} />
+          </div>
+        </div>
+        <div className="comparison-controls">
+          <div role="group" aria-label="Visualização do ensaio">
+            {views.map(([name, position]) => (
+              <button type="button" key={name} onClick={() => setSplit(position)}
+                aria-pressed={position === 50 ? split > 0 && split < 100 : split === position}>
+                {name}
+              </button>
+            ))}
+          </div>
+          <button type="button" title={action} aria-label={action} onClick={() => setPlaying(!playing)}>
+            {playing ? <Pause size={18} /> : <Play size={18} />}
+          </button>
+        </div>
       </div>
     </section>
   );

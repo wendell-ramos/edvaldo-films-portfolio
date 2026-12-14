@@ -144,6 +144,6 @@ export const stills = [
 
 export const logo = './media/edvaldo-films-logo.png';
 export const behindScenes = [
-  { label: 'Bastidor', video: './media/bastidor-praia.mp4', poster: './media/bastidor-praia.jpg' },
-  { label: 'Resultado', video: './media/resultado-praia.mp4', poster: './media/resultado-praia.jpg' },
+  { label: 'Bastidor', video: './media/ensaio-camera.mp4', poster: './media/ensaio-camera.jpg' },
+  { label: 'Resultado', video: './media/ensaio-filme.mp4', poster: './media/ensaio-filme.jpg' },
 ];
