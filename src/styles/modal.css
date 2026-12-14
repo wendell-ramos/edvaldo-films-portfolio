@@ -1,0 +1,91 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(0, 0, 0, 0.78);
+  animation: fadeIn 180ms ease both;
+}
+
+.project-modal {
+  position: relative;
+  width: min(1060px, 100%);
+  min-width: 0;
+  max-height: min(760px, calc(100vh - 44px));
+  overflow: auto;
+  border: 1px solid rgba(248, 244, 236, 0.2);
+  background: #101010;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.46);
+}
+
+.project-modal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+}
+
+.project-modal.is-landscape {
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+}
+
+.project-modal > video {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  max-height: min(760px, calc(100vh - 44px));
+  object-fit: contain;
+  background: #050505;
+}
+
+.modal-copy {
+  min-width: 0;
+  padding: clamp(28px, 5vw, 54px);
+}
+
+.modal-copy h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.modal-copy p,
+.modal-copy li {
+  color: rgba(248, 244, 236, 0.7);
+  line-height: 1.65;
+}
+
+.modal-copy ul {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 28px 0;
+  list-style: none;
+}
+
+.modal-copy li {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-copy li svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.close-modal {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(248, 244, 236, 0.2);
+  background: rgba(0, 0, 0, 0.58);
+  color: #ffffff;
+  cursor: pointer;
+}
