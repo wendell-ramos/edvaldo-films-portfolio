@@ -10,6 +10,11 @@
   gap: 24px;
   padding: 14px var(--gutter);
   background: linear-gradient(180deg, rgba(13, 13, 13, 0.84), transparent);
+  transition: background-color 200ms ease;
+}
+
+.site-header.is-scrolled {
+  background-color: var(--ink);
 }
 
 .brand {
@@ -264,14 +269,6 @@ p {
   margin-inline: var(--gutter);
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
-  gap: clamp(36px, 8vw, 120px);
-  align-items: start;
-  padding: var(--spacing) 0 44px;
-}
-
 .kinetic-strip {
   position: relative;
   z-index: 2;
@@ -316,14 +313,8 @@ p {
   font-weight: 900;
 }
 
-.intro > p,
 .contact p {
   color: rgba(248, 244, 236, 0.68);
   font-size: 1.04rem;
   line-height: 1.75;
-}
-
-.intro > p {
-  max-width: 580px;
-  margin-bottom: 0;
 }

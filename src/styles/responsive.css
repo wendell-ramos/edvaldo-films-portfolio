@@ -1,11 +1,11 @@
 @media (min-width: 1101px) {
-  .intro, .aerial-heading {
+  .aerial-heading {
     grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
     gap: 52px;
     align-items: start;
   }
 
-  .intro > p, .aerial-heading > p {
+  .aerial-heading > p {
     margin-top: 36px;
   }
 }
@@ -29,7 +29,6 @@
   .slogan-title { font-size: 5rem; }
   .hero-actions a { padding: 10px; font-size: 0.8rem; }
   .hero-actions { gap: 8px; }
-  .intro { padding-bottom: 36px; gap: 18px; }
 }
 
 @media (max-width: 460px) {
@@ -96,7 +95,6 @@
 }
 
 @media (max-width: 900px) {
-  .intro,
   .contact-inner,
   .project-modal,
   .project-modal.is-landscape,

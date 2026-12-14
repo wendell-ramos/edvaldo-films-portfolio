@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Instagram, Pause, Play, Volume2, VolumeX, Youtube } from 'lucide-react';
 import { opening, instagramUrl, logo, youtubeUrl } from '../data/portfolio';
 
-export default function Hero() {
+export default function Hero({ scrolled }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -38,7 +38,7 @@ export default function Hero() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
         <a className="brand" href="#top" aria-label="Início - Edvaldo Films">
           <img src={logo} alt="Edvaldo Films" />
         </a>

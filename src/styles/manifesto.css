@@ -1,0 +1,81 @@
+.manifesto {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 80px);
+  padding-block: var(--spacing);
+}
+
+.manifesto-copy {
+  max-width: 54ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.director {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.director span,
+.director svg,
+.director:hover {
+  color: var(--accent);
+}
+
+.director span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.manifesto figure {
+  margin: 0;
+}
+
+.manifesto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.manifesto figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  font: 900 1.5rem/1 var(--display);
+  text-transform: uppercase;
+}
+
+.manifesto figcaption::before,
+.manifesto figcaption::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .manifesto.is-visible figcaption span {
+    animation: opening-rise 600ms 150ms ease-out both;
+  }
+
+  .manifesto.is-visible figcaption span:nth-child(2) { animation-delay: 300ms; }
+  .manifesto.is-visible figcaption span:nth-child(3) { animation-delay: 450ms; }
+}
+
+@media (max-width: 900px) {
+  .manifesto {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .manifesto-copy { max-width: 68ch; }
+  .manifesto figcaption { font-size: 1.125rem; gap: 10px; }
+}

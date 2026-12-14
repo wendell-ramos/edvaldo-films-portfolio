@@ -111,6 +111,12 @@ export const timeline = [
   ['04', 'Entrega', 'Vídeo final, versões verticais, ajustes combinados e arquivos prontos para publicar.'],
 ];
 
+export const manifesto = {
+  image: './media/manifesto-praia.jpg',
+  director: 'Edvaldo Cordeiro',
+  profile: 'https://www.instagram.com/edvaldo.ec/',
+};
+
 export const opening = {
   video: './media/abertura.mp4',
   poster: './media/abertura.jpg',

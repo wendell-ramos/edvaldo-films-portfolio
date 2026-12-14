@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRevealOnScroll, useScrollProgress } from './hooks/scroll';
 import Hero from './components/Hero';
+import Manifesto from './components/Manifesto';
 import Aerial from './components/Aerial';
 import BehindScenes from './components/BehindScenes';
 import Projects from './components/Projects';
@@ -17,7 +18,8 @@ export default function App() {
   return (
     <main style={{ '--scroll-progress': progress }}>
       <div className="scroll-progress" aria-hidden="true" />
-      <Hero />
+      <Hero scrolled={progress > 0} />
+      <Manifesto />
       <Aerial onSelect={setSelectedProject} />
       <BehindScenes />
       <Projects onSelect={setSelectedProject} />
