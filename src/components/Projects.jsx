@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Play } from 'lucide-react';
-import { filters, projects } from '../data/portfolio';
+import { ArrowUpRight, Play } from 'lucide-react';
+import { campaign, filters, projects } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
 
 function Film({ project, featured, onOpen }) {
@@ -36,6 +36,7 @@ function Film({ project, featured, onOpen }) {
           ref={video}
           src={project.video}
           poster={project.poster}
+          style={{ objectPosition: project.posterPosition }}
           muted
           loop
           playsInline
@@ -57,7 +58,9 @@ function Film({ project, featured, onOpen }) {
 export default function Projects() {
   const [filter, setFilter] = useState('Todos');
   const [index, setIndex] = useState(null);
-  const films = filter === 'Todos' ? projects : projects.filter((film) => film.category === filter);
+  const films = projects.filter((film) =>
+    filter === 'Todos' || film.category === filter || film.tags?.includes(filter)
+  );
 
   return (
     <section className="work-section section-shell" id="works" aria-labelledby="works-title">
@@ -74,6 +77,16 @@ export default function Projects() {
           ))}
         </div>
       </div>
+      {(filter === 'Todos' || filter === campaign.category) && (
+        <a className="campaign" href={campaign.url} target="_blank" rel="noreferrer">
+          <div>
+            <span className="film-type">{campaign.category} em destaque</span>
+            <h3>{campaign.title}</h3>
+          </div>
+          <p>{campaign.description}</p>
+          <span>Ver Reel no Instagram <ArrowUpRight size={19} aria-hidden="true" /></span>
+        </a>
+      )}
       <div className="film-grid" key={filter}>
         {films.map((project, position) => (
           <Film project={project} featured={films.length === 1} key={project.video} onOpen={() => setIndex(position)} />

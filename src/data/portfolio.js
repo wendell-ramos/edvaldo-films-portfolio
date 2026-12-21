@@ -1,14 +1,18 @@
 export const instagramUrl = 'https://www.instagram.com/edvaldofilms/';
 export const youtubeUrl = 'https://www.youtube.com/@edvaldocordeiro11';
 
-export const budget = {
-  url: 'https://meuslinks.rec.br/orcamento/edvaldo-films',
-  reel: 'https://www.instagram.com/reel/DhLMwcah0j7/',
+export const budgetUrl = 'https://meuslinks.rec.br/orcamento/edvaldo-films';
+
+export const campaign = {
+  title: 'Acaisan Plan',
+  category: 'Publicidade',
+  url: 'https://www.instagram.com/p/DhLMwcah0j7/',
+  description: 'À frente da câmera, Edvaldo mostra como usa a Acaisan Plan para organizar a rotina da produtora.',
 };
 
 export const projects = [
   {
-    title: 'Horizonte urbano',
+    title: 'Orla de João Pessoa',
     type: 'Captação aérea',
     category: 'Drone',
     year: '2026',
@@ -17,47 +21,49 @@ export const projects = [
     poster: './media/aereo-litoral.jpg',
     orientation: 'landscape',
     description:
-      'Movimentos amplos sobre litoral, arquitetura e espaços urbanos para apresentar destinos com escala.',
+      'Da faixa de areia aos prédios à beira-mar, o drone acompanha o desenho da orla de João Pessoa.',
     result: 'Imagens aéreas horizontais para comerciais, turismo, eventos, campanhas e filmes institucionais.',
   },
   {
-    title: 'Comercial automotivo',
-    type: 'Estética automotiva',
-    category: 'Comerciais',
+    title: 'Estética automotiva',
+    type: 'Comercial',
+    category: 'Publicidade',
     year: '2026',
     duration: '1min 12s',
     video: './media/comercial-automotivo.mp4',
     poster: './media/comercial-automotivo.jpg',
     description:
-      'Produção voltada à estética automotiva, destacando acabamento, transformação e qualidade do serviço.',
-    result: 'Vídeo comercial para valorizar o trabalho, fortalecer a marca e atrair novos clientes.',
+      'Planos abertos mostram o carro na loja. De perto, a luz revela o brilho da pintura e os detalhes do acabamento.',
+    result: 'O corte vertical alterna essas duas escalas para mostrar o resultado do serviço nas redes sociais.',
   },
   {
-    title: 'Comunicação corporativa',
+    title: 'Finanças em pauta',
     type: 'Vídeo corporativo',
     category: 'Reels',
     year: '2026',
     duration: '40s',
     video: './media/reel-financeiro.mp4',
     poster: './media/reel-financeiro.jpg',
+    posterPosition: 'center top',
     description:
-      'Conteúdo profissional para apresentar ideias com clareza, fortalecer a credibilidade e aproximar a marca do público.',
+      'Em uma conversa direta com a câmera, o apresentador aborda finanças em menos de um minuto.',
     result: 'Captação dirigida, edição vertical e legendas para comunicação institucional nas redes.',
   },
   {
-    title: 'Publi Monster | Setup gamer',
-    type: 'Publicação de produto',
-    category: 'Lifestyle',
+    title: 'Monster no setup',
+    type: 'Publi de produto',
+    category: 'Publicidade',
+    tags: ['Lifestyle'],
     year: '2025',
     duration: '30s',
     video: './media/setup-lifestyle.mp4',
     poster: './media/setup-lifestyle.jpg',
     description:
-      'Publi de produto ambientada em um setup gamer, explorando luz, detalhes e a identidade visual da marca.',
-    result: 'Peça vertical com linguagem lifestyle para redes sociais, campanhas e divulgação de produto.',
+      'Entre as luzes do setup gamer, a câmera se aproxima da lata de Monster e destaca a textura da embalagem.',
+    result: 'Em 30 segundos, o produto divide a cena com o ambiente de quem joga.',
   },
   {
-    title: 'Autoridade para especialistas',
+    title: 'Gestão em foco',
     type: 'Conteúdo profissional',
     category: 'Reels',
     year: '2026',
@@ -65,8 +71,8 @@ export const projects = [
     video: './media/reel-gestao.mp4',
     poster: './media/reel-gestao.jpg',
     description:
-      'Reel profissional com fala direta, cenário planejado e enquadramento limpo para transmitir conhecimento.',
-    result: 'Conteúdo vertical com legendas, pensado para construir autoridade e presença digital.',
+      'A especialista fala sobre gestão em um ambiente de luz quente, com a câmera próxima e o olhar voltado para o público.',
+    result: 'A edição reúne a fala e as legendas em um Reel de 26 segundos.',
   },
   {
     title: 'Território e propriedade',
@@ -150,7 +156,7 @@ export const opening = {
   poster: './media/abertura.jpg',
 };
 
-export const filters = ['Todos', 'Reels', 'Comerciais', 'Lifestyle', 'Drone'];
+export const filters = ['Todos', 'Publicidade', 'Reels', 'Lifestyle', 'Drone'];
 
 export const stills = [
   {

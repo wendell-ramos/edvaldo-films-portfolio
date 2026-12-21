@@ -1,5 +1,5 @@
-import { ArrowUpRight, Clapperboard, Instagram, MapPin, Youtube } from 'lucide-react';
-import { budget, instagramUrl, logo, youtubeUrl } from '../data/portfolio';
+import { ArrowUpRight, Instagram, MapPin, Youtube } from 'lucide-react';
+import { budgetUrl, instagramUrl, logo, youtubeUrl } from '../data/portfolio';
 
 export default function Contact() {
   return (
@@ -9,16 +9,10 @@ export default function Contact() {
           <div>
             <p className="section-kicker">Orçamentos</p>
             <h2 id="contact-title">Vamos filmar<br />a sua história<span>?</span></h2>
-            <div className="budget-links">
-              <a className="primary-button" href={budget.url} target="_blank" rel="noreferrer">
-                Solicitar orçamento
-                <ArrowUpRight size={19} aria-hidden="true" />
-              </a>
-              <a href={budget.reel} target="_blank" rel="noreferrer">
-                <Clapperboard size={18} aria-hidden="true" />
-                Ver Reel no Instagram
-              </a>
-            </div>
+            <a className="primary-button" href={budgetUrl} target="_blank" rel="noreferrer">
+              Solicitar orçamento
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
           </div>
           <div className="contact-actions">
             <a href={instagramUrl} target="_blank" rel="noreferrer">

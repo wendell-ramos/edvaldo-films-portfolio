@@ -282,26 +282,12 @@
   line-height: 0.98;
 }
 
-.contact h2 span,
-.budget-links a:last-child:hover {
+.contact h2 span {
   color: var(--accent);
 }
 
-.budget-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
+.contact .primary-button {
   margin-top: 30px;
-}
-
-.budget-links a:last-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 0.875rem;
-  color: var(--muted);
 }
 
 .contact-actions {
@@ -349,7 +335,6 @@
 
 @media (max-width: 620px) {
   .contact h2 { font-size: 2.75rem; }
-  .budget-links { flex-direction: column; align-items: start; }
   .site-footer { flex-wrap: wrap; }
   .site-footer .footer-logo { width: 100%; justify-content: center; margin-bottom: 8px; }
 }
