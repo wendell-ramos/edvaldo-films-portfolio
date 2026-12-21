@@ -161,18 +161,21 @@ export const filters = ['Todos', 'Publicidade', 'Reels', 'Lifestyle', 'Drone'];
 export const stills = [
   {
     src: './media/still-corporativo.webp',
+    alt: 'Homem de terno e óculos em uma reunião junto à janela',
     title: 'Presença profissional',
     label: 'Retrato corporativo',
     className: 'is-featured',
   },
   {
     src: './media/still-lifestyle.webp',
+    alt: 'Duas pessoas brincam ao ar livre em uma rua arborizada',
     title: 'Histórias espontâneas',
     label: 'Lifestyle',
     className: '',
   },
   {
     src: './media/still-cotidiano.webp',
+    alt: 'Mulher sorrindo com um copo na mão, iluminada pelo sol à mesa',
     title: 'Luz que cria atmosfera',
     label: 'Cotidiano',
     className: '',

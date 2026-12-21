@@ -19,7 +19,7 @@ export default function Photography() {
             data-reveal
             style={{ '--delay': `${index * 100}ms` }}
           >
-            <img src={still.src} alt={still.title} loading="lazy" />
+            <img src={still.src} alt={still.alt} loading="lazy" />
             <figcaption>
               <span>{still.label}</span>
               <strong>{still.title}</strong>
