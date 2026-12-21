@@ -8,13 +8,13 @@ import Services from './components/Services';
 import Contact from './components/Contact';
 
 export default function App() {
-  const progress = useScrollProgress();
+  const { progressRef, activeSection } = useScrollProgress();
   useRevealOnScroll();
 
   return (
-    <main style={{ '--scroll-progress': progress }}>
-      <div className="scroll-progress" aria-hidden="true" />
-      <Hero scrolled={progress > 0} />
+    <main>
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
+      <Hero activeSection={activeSection} />
       <Manifesto />
       <Projects />
       <BehindScenes />

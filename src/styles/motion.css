@@ -1,18 +1,58 @@
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 620ms ease,
-    transform 620ms ease;
-  transition-delay: var(--delay, 0ms);
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: no-preference) {
+  [data-reveal].is-visible {
+    animation: opening-rise 520ms cubic-bezier(.2,.7,.2,1) var(--delay, 0ms) backwards;
+  }
+
+  [data-reveal].is-visible:focus-within {
+    animation: none;
+  }
+
+  .hero-media {
+    animation: open-frame 900ms cubic-bezier(.22,.75,.25,1);
+  }
+
+  .is-visible .section-kicker::before {
+    transform-origin: left;
+    animation: draw-line 520ms 100ms ease-out backwards;
+  }
+
+  .manifesto.is-visible img,
+  .still-frame.is-visible img {
+    animation: open-frame 700ms cubic-bezier(.22,.75,.25,1) var(--delay, 0ms) backwards;
+  }
+
+  .work-heading.is-visible ~ .film-grid video,
+  .service-layout img {
+    animation: open-frame 360ms cubic-bezier(.22,.75,.25,1) backwards;
+  }
+
+  .work-heading.is-visible ~ .film-grid .film:nth-child(2n) video {
+    animation-delay: 55ms;
+  }
+
+  .modal-copy {
+    animation: opening-rise 250ms ease-out;
+  }
+
+  .campaign svg,
+  .contact .primary-button svg,
+  .result-links svg,
+  .player-toolbar button,
+  .hero-controls button {
+    transition: transform 200ms ease, color 200ms, background 200ms, border-color 200ms;
+  }
+
+  .campaign:is(:hover, :focus-visible) svg,
+  .contact .primary-button:is(:hover, :focus-visible) svg,
+  .result-links a:is(:hover, :focus-visible) svg {
+    transform: translate(3px, -3px);
+  }
+
+  .player-toolbar button:active,
+  .hero-controls button:active {
+    transform: scale(.91);
+  }
+
   .brand img {
     animation: signature 1.1s ease-out both;
   }
@@ -26,7 +66,17 @@
   .slogan-title span { animation-delay: 100ms; }
   .slogan-title span + span { animation-delay: 200ms; }
   .hero-actions { animation-delay: 320ms; }
-  .scroll-cue svg { animation: scroll-cue 1.8s ease-in-out infinite; }
+  .scroll-cue svg { animation: scroll-cue 1.8s ease-in-out 2; }
+}
+
+@keyframes open-frame {
+  from { clip-path: inset(14% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @keyframes signature {

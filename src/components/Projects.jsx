@@ -64,7 +64,7 @@ export default function Projects() {
 
   return (
     <section className="work-section section-shell" id="works" aria-labelledby="works-title">
-      <div className="work-heading">
+      <div className="work-heading" data-reveal>
         <div>
           <p className="section-kicker">Portfólio</p>
           <h2 id="works-title">Filmes selecionados</h2>
