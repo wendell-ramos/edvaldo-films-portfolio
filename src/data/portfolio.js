@@ -1,6 +1,11 @@
 export const instagramUrl = 'https://www.instagram.com/edvaldofilms/';
 export const youtubeUrl = 'https://www.youtube.com/@edvaldocordeiro11';
 
+export const budget = {
+  url: 'https://meuslinks.rec.br/orcamento/edvaldo-films',
+  reel: 'https://www.instagram.com/reel/DhLMwcah0j7/',
+};
+
 export const projects = [
   {
     title: 'Horizonte urbano',

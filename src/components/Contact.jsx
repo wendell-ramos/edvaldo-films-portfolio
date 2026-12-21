@@ -1,18 +1,24 @@
-import { ArrowUpRight, Instagram, MapPin, Youtube } from 'lucide-react';
-import { instagramUrl, youtubeUrl } from '../data/portfolio';
+import { ArrowUpRight, Clapperboard, Instagram, MapPin, Youtube } from 'lucide-react';
+import { budget, instagramUrl, logo, youtubeUrl } from '../data/portfolio';
 
 export default function Contact() {
   return (
     <>
-      <section className="contact" id="contact">
+      <section className="contact" id="contact" aria-labelledby="contact-title">
         <div className="section-shell contact-inner" data-reveal>
           <div>
-            <p className="section-kicker">Contato</p>
-            <h2>Vamos transformar a ideia em conteúdo?</h2>
-            <p>
-              Edvaldo Films atende em João Pessoa/PB com drone, Reels,
-              comerciais, lifestyle, YouTube e campanhas digitais.
-            </p>
+            <p className="section-kicker">Orçamentos</p>
+            <h2 id="contact-title">Vamos filmar<br />a sua história<span>?</span></h2>
+            <div className="budget-links">
+              <a className="primary-button" href={budget.url} target="_blank" rel="noreferrer">
+                Solicitar orçamento
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+              <a href={budget.reel} target="_blank" rel="noreferrer">
+                <Clapperboard size={18} aria-hidden="true" />
+                Ver Reel no Instagram
+              </a>
+            </div>
           </div>
           <div className="contact-actions">
             <a href={instagramUrl} target="_blank" rel="noreferrer">
@@ -32,6 +38,9 @@ export default function Contact() {
       </section>
 
       <footer className="site-footer">
+        <a className="footer-logo" href="#top" aria-label="Voltar ao início">
+          <img src={logo} alt="Edvaldo Films" width="106" height="48" />
+        </a>
         <span>Desenvolvido por</span>
         <a
           href="https://wendell-ramos.github.io/portfolio-wendell-ramos/"
