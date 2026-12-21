@@ -42,8 +42,7 @@
 }
 
 @media (max-width: 1100px) {
-  .timeline,
-  .service-grid {
+  .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -84,8 +83,7 @@
     width: 100%;
   }
 
-  .timeline,
-  .service-grid {
+  .timeline {
     grid-template-columns: 1fr;
   }
 

@@ -80,33 +80,59 @@ export const projects = [
 
 export const services = [
   {
-    icon: 'Smartphone',
-    title: 'Reels',
-    copy: 'Conteúdos verticais com gancho nos primeiros segundos, ritmo de rede social e versões prontas para publicar.',
+    title: 'Filmes publicitários',
+    copy: 'Campanhas e lançamentos que mostram o produto em uso, do primeiro detalhe à cena final.',
+    image: './media/comercial-automotivo.jpg',
+    alt: 'Carro em uma loja de estética automotiva',
   },
   {
-    icon: 'BadgeDollarSign',
-    title: 'Comerciais',
-    copy: 'Vídeos para marcas, produtos e negócios locais com roteiro objetivo, direção visual e foco em conversão.',
+    title: 'Institucionais',
+    copy: 'Entrevistas e cenas da rotina de empresas, prefeituras e instituições para apresentar quem faz o trabalho e como ele acontece.',
+    image: './media/still-corporativo.webp',
+    alt: 'Retrato profissional em uma sala de reunião',
   },
   {
-    icon: 'Camera',
-    title: 'Lifestyle',
-    copy: 'Filmes com movimento, naturalidade e estética de campanha para pessoas, experiências e marcas pessoais.',
+    title: 'Projetos culturais',
+    copy: 'Documentários e projetos incentivados que registram as histórias, os lugares e as pessoas da Paraíba.',
+    image: './media/manifesto-praia.jpg',
+    alt: 'Duas pessoas de mãos dadas na praia',
   },
   {
-    icon: 'Video',
-    title: 'Drone',
-    copy: 'Imagens aéreas em 4K para revelar localização, escala e atmosfera em comerciais e projetos institucionais.',
+    title: 'Imagens aéreas',
+    copy: 'Planos de drone que situam o espectador, revelando a relação entre a paisagem, a arquitetura e o movimento da cidade.',
+    image: './media/aereo-litoral.jpg',
+    alt: 'Vista aérea da orla de João Pessoa',
+  },
+  {
+    title: 'Conteúdo para marcas',
+    copy: 'Reels e séries para redes sociais que aproximam os produtos do cotidiano de quem os usa.',
+    image: './media/setup-lifestyle.jpg',
+    alt: 'Detalhe de uma lata de energético em um setup gamer',
+  },
+  {
+    title: 'Making of e eventos',
+    copy: 'Cobertura de eventos e registros de bastidores, da preparação da equipe aos momentos que o público vê.',
+    image: './media/ensaio-camera.jpg',
+    alt: 'Câmera em movimento durante uma gravação na areia',
   },
 ];
 
 export const timeline = [
-  ['01', 'Briefing', 'Objetivo do vídeo, público, formato e canal principal: Reels, campanha ou portfólio.'],
-  ['02', 'Roteiro visual', 'Ganchos, cenas-chave, referências, locação e ritmo pensado para prender atenção.'],
-  ['03', 'Gravação', 'Direção no set, captação dos takes principais e materiais extras para cortes curtos.'],
-  ['04', 'Entrega', 'Vídeo final, versões verticais, ajustes combinados e arquivos prontos para publicar.'],
+  ['01', 'Briefing', 'Definimos o objetivo do filme, o público e onde ele será exibido.'],
+  ['02', 'Roteiro', 'Organizamos a história em cenas e planejamos os enquadramentos.'],
+  ['03', 'Pré-produção', 'Escolhemos as locações e alinhamos equipe, equipamentos e cronograma.'],
+  ['04', 'Filmagem', 'Dirigimos as cenas e captamos imagem e som no set.'],
+  ['05', 'Pós-produção', 'Montamos o filme e ajustamos ritmo, cor e som.'],
+  ['06', 'Entrega', 'Finalizamos as versões nos formatos combinados para cada tela.'],
 ];
+
+export const clients = ['Lamar Maison', 'Saint Germain', 'Prefeitura de Esperança', 'Nuntra Fitness'];
+
+export const capela = {
+  viewsInThousands: 55.7,
+  film: 'https://www.instagram.com/edvaldofilms/reel/DZ-N93vh0bj/',
+  source: 'https://www.instagram.com/p/Dg06bCDmjuC/?img_index=5',
+};
 
 export const manifesto = {
   image: './media/manifesto-praia.jpg',
