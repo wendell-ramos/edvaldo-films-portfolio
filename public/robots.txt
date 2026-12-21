@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edvaldofilms.com.br/sitemap.xml

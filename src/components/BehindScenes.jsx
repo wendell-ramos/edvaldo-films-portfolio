@@ -12,11 +12,10 @@ export default function BehindScenes() {
   const stage = useRef(null);
   const [split, setSplit] = useState(50);
   const [visible, setVisible] = useState(false);
-  const [playing, setPlaying] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
+    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
     });

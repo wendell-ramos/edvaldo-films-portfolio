@@ -7,11 +7,10 @@ export default function Hero({ activeSection }) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [inView, setInView] = useState(false);
-  const [requested, setRequested] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  const [requested, setRequested] = useState(false);
 
   useEffect(() => {
+    setRequested(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const video = videoRef.current;
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry.intersectionRatio >= 0.25);
@@ -67,13 +66,13 @@ export default function Hero({ activeSection }) {
         <div className="hero-overlay" />
 
         <div className="hero-content">
-          <p className="eyebrow">
-            Produtora audiovisual · João Pessoa, PB
-          </p>
-          <h1 className="slogan-title">
+          <h1 className="eyebrow">
+            <span className="brand-name">Edvaldo Films | </span>Produtora audiovisual · João Pessoa, PB
+          </h1>
+          <p className="slogan-title">
             <span>A vida</span>{' '}
             <span>é um filme<i aria-hidden="true">.</i></span>
-          </h1>
+          </p>
           <div className="hero-actions">
             <a className="primary-button magnetic" href="#works">
               <Play fill="currentColor" size={16} aria-hidden="true" />
