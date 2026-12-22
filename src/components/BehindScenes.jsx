@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronsLeftRight, Pause, Play } from 'lucide-react';
 import { behindScenes } from '../data/portfolio';
+import { canAutoplay, useNearbyMedia } from '../hooks/media';
 
 const views = [
   ['Bastidor', 100],
@@ -9,19 +10,19 @@ const views = [
 ];
 
 export default function BehindScenes() {
-  const stage = useRef(null);
+  const [stage, nearby] = useNearbyMedia();
   const [split, setSplit] = useState(50);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setPlaying(canAutoplay());
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
     });
     observer.observe(stage.current);
     return () => observer.disconnect();
-  }, []);
+  }, [stage]);
 
   useEffect(() => {
     if (!visible || !playing) return;
@@ -44,7 +45,7 @@ export default function BehindScenes() {
       camera.pause();
       film.pause();
     };
-  }, [visible, playing]);
+  }, [visible, playing, stage]);
 
   const action = playing ? 'Pausar comparação' : 'Reproduzir comparação';
 
@@ -63,7 +64,7 @@ export default function BehindScenes() {
         </div>
         <div className="comparison" ref={stage} style={{ '--split': split + '%' }}>
           {behindScenes.map((clip) => (
-            <video key={clip.video} src={clip.video} poster={clip.poster}
+            <video key={clip.video} src={clip.video} poster={nearby ? clip.poster : undefined}
               aria-label={clip.label} muted loop playsInline preload="none" />
           ))}
           <input

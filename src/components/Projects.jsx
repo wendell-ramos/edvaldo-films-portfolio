@@ -1,17 +1,21 @@
-import { useRef, useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
-import { campaign, filters, projects } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import { Play } from 'lucide-react';
+import { filters, projects } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
+import { canAutoplay, useNearbyMedia } from '../hooks/media';
 
 function Film({ project, featured, onOpen }) {
-  const video = useRef(null);
+  const [video, nearby] = useNearbyMedia();
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   function preview(event) {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    video.current.play().catch(() => {});
+    if (event.pointerType !== 'mouse' || !canAutoplay()) return;
+    timer.current = setTimeout(() => video.current?.play().catch(() => {}), 250);
   }
 
   function reset() {
+    clearTimeout(timer.current);
     if (!video.current.paused || video.current.currentTime) {
       video.current.pause();
       video.current.load();
@@ -22,7 +26,6 @@ function Film({ project, featured, onOpen }) {
     <button
       type="button"
       className={project.orientation === 'landscape' ? 'film film-wide' : 'film'}
-      aria-label={`Assistir: ${project.title}`}
       aria-haspopup="dialog"
       onPointerEnter={preview}
       onPointerLeave={reset}
@@ -31,11 +34,12 @@ function Film({ project, featured, onOpen }) {
         onOpen();
       }}
     >
+      <span className="visually-hidden">Assistir: </span>
       <span className="film-image">
         <video
           ref={video}
           src={project.video}
-          poster={project.poster}
+          poster={nearby ? project.poster : undefined}
           style={{ objectPosition: project.posterPosition }}
           muted
           loop
@@ -63,7 +67,7 @@ export default function Projects() {
   );
 
   return (
-    <section className="work-section section-shell" id="works" aria-labelledby="works-title">
+    <section className="work-section section-shell" id="works" tabIndex={-1} aria-labelledby="works-title">
       <div className="work-heading" data-reveal>
         <div>
           <p className="section-kicker">Portfólio</p>
@@ -77,17 +81,7 @@ export default function Projects() {
           ))}
         </div>
       </div>
-      {(filter === 'Todos' || filter === campaign.category) && (
-        <a className="campaign" href={campaign.url} target="_blank" rel="noreferrer">
-          <div>
-            <span className="film-type">{campaign.category} em destaque</span>
-            <h3>{campaign.title}</h3>
-          </div>
-          <p>{campaign.description}</p>
-          <span>Ver Reel no Instagram <ArrowUpRight size={19} aria-hidden="true" /></span>
-        </a>
-      )}
-      <div className="film-grid" key={filter}>
+      <div className={filter === 'Todos' ? 'film-grid film-collection' : 'film-grid'} key={filter}>
         {films.map((project, position) => (
           <Film project={project} featured={films.length === 1} key={project.video} onOpen={() => setIndex(position)} />
         ))}

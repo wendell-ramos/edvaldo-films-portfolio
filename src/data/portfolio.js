@@ -3,13 +3,6 @@ export const youtubeUrl = 'https://www.youtube.com/@edvaldocordeiro11';
 
 export const budgetUrl = 'https://meuslinks.rec.br/orcamento/edvaldo-films';
 
-export const campaign = {
-  title: 'Acaisan Plan',
-  category: 'Publicidade',
-  url: 'https://www.instagram.com/p/DhLMwcah0j7/',
-  description: 'À frente da câmera, Edvaldo mostra como usa a Acaisan Plan para organizar a rotina da produtora.',
-};
-
 export const projects = [
   {
     title: 'Orla de João Pessoa',
@@ -34,7 +27,7 @@ export const projects = [
     poster: './media/comercial-automotivo.jpg',
     description:
       'Planos abertos mostram o carro na loja. De perto, a luz revela o brilho da pintura e os detalhes do acabamento.',
-    result: 'O corte vertical alterna essas duas escalas para mostrar o resultado do serviço nas redes sociais.',
+    result: 'O vídeo alterna esses enquadramentos em um comercial vertical para as redes sociais.',
   },
   {
     title: 'Finanças em pauta',
@@ -85,7 +78,7 @@ export const projects = [
     orientation: 'landscape',
     description:
       'Percurso aéreo entre estrada, área verde e propriedade, conectando localização, entorno e estrutura.',
-    result: 'Captação de contexto para imóveis, hospedagens, agronegócio, turismo e apresentações de negócio.',
+    result: 'As imagens mostram o acesso e os limites da propriedade, detalhes difíceis de perceber do chão.',
   },
 ];
 
@@ -131,7 +124,7 @@ export const services = [
 export const timeline = [
   ['01', 'Briefing', 'Definimos o objetivo do filme, o público e onde ele será exibido.'],
   ['02', 'Roteiro', 'Organizamos a história em cenas e planejamos os enquadramentos.'],
-  ['03', 'Pré-produção', 'Escolhemos as locações e alinhamos equipe, equipamentos e cronograma.'],
+  ['03', 'Pré-produção', 'Escolhemos as locações, reunimos a equipe e planejamos as diárias de gravação.'],
   ['04', 'Filmagem', 'Dirigimos as cenas e captamos imagem e som no set.'],
   ['05', 'Pós-produção', 'Montamos o filme e ajustamos ritmo, cor e som.'],
   ['06', 'Entrega', 'Finalizamos as versões nos formatos combinados para cada tela.'],
@@ -152,6 +145,7 @@ export const manifesto = {
 };
 
 export const opening = {
+  mobile: './media/abertura-mobile.mp4',
   video: './media/abertura.mp4',
   poster: './media/abertura.jpg',
 };

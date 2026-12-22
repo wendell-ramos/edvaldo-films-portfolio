@@ -9,8 +9,12 @@ export default function ProjectModal({ films, index, onStep, onClose }) {
 
   useEffect(() => {
     const element = dialog.current;
+    const opener = document.activeElement;
     element.showModal();
-    return () => element.close();
+    return () => {
+      element.close();
+      opener?.focus({ preventScroll: true });
+    };
   }, []);
 
   function handleKey(event) {

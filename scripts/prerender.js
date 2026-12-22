@@ -13,7 +13,10 @@ await build({
   },
 });
 const { default: App } = await import('../node_modules/.vite/portfolio-ssr/app.mjs');
-const html = await readFile('dist/index.html', 'utf8');
+let html = await readFile('dist/index.html', 'utf8');
+if (process.env.PAGES_PREVIEW === 'true') {
+  html = html.replace('</head>', '<meta name="robots" content="noindex" /></head>');
+}
 const root = '<div id="root"></div>';
 if (!html.includes(root)) throw new Error('Raiz do portfólio não encontrada.');
 const markup = renderToString(createElement(App));

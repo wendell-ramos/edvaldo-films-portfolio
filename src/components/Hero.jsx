@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Instagram, Pause, Play, Volume2, VolumeX, Youtube } from 'lucide-react';
-import { opening, instagramUrl, logo, youtubeUrl } from '../data/portfolio';
+import { ArrowDown, ArrowUpRight, Instagram, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { budgetUrl, opening, instagramUrl, logo } from '../data/portfolio';
+import { canAutoplay } from '../hooks/media';
 
 export default function Hero({ activeSection }) {
   const videoRef = useRef(null);
@@ -10,7 +11,7 @@ export default function Hero({ activeSection }) {
   const [requested, setRequested] = useState(false);
 
   useEffect(() => {
-    setRequested(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setRequested(canAutoplay());
     const video = videoRef.current;
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry.intersectionRatio >= 0.25);
@@ -37,6 +38,7 @@ export default function Hero({ activeSection }) {
 
   return (
     <>
+      <a className="skip-link" href="#works">Pular para os trabalhos</a>
       <header className={activeSection ? 'site-header is-scrolled' : 'site-header'}>
         <a className="brand" href="#top" aria-label="Início - Edvaldo Films">
           <img src={logo} alt="Edvaldo Films" />
@@ -52,7 +54,6 @@ export default function Hero({ activeSection }) {
         <div className="hero-media" aria-hidden="true">
           <video
             ref={videoRef}
-            src={opening.video}
             poster={opening.poster}
             preload="none"
             muted={muted}
@@ -61,13 +62,16 @@ export default function Hero({ activeSection }) {
             onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
             loop
             playsInline
-          />
+          >
+            <source media="(max-aspect-ratio: 3/4)" src={opening.mobile} type="video/mp4" />
+            <source src={opening.video} type="video/mp4" />
+          </video>
         </div>
         <div className="hero-overlay" />
 
         <div className="hero-content">
           <h1 className="eyebrow">
-            <span className="brand-name">Edvaldo Films | </span>Produtora audiovisual · João Pessoa, PB
+            <span className="visually-hidden">Edvaldo Films | </span>Produtora audiovisual · João Pessoa, PB
           </h1>
           <p className="slogan-title">
             <span>A vida</span>{' '}
@@ -80,12 +84,12 @@ export default function Hero({ activeSection }) {
             </a>
             <a
               className="ghost-button magnetic"
-              href={youtubeUrl}
+              href={budgetUrl}
               target="_blank"
               rel="noreferrer"
             >
-              Canal no YouTube
-              <Youtube size={18} aria-hidden="true" />
+              Pedir orçamento
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -118,8 +122,9 @@ export default function Hero({ activeSection }) {
         <div className="kinetic-track">
           {[0, 1].map((group) => (
             <div className="kinetic-group" key={group}>
-              <span>DRONE</span><i>01</i><span>REELS</span><i>02</i>
-              <span>COMERCIAIS</span><i>03</i><span>LIFESTYLE</span><i>04</i>
+              {['Criar', 'Registrar', 'Marcar', 'Criar', 'Registrar', 'Marcar'].map((word, index) => (
+                <span key={index}>{word}</span>
+              ))}
             </div>
           ))}
         </div>

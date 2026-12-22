@@ -87,6 +87,21 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.skip-link {
+  position: fixed;
+  z-index: 91;
+  top: 8px;
+  left: 8px;
+  padding: 12px 16px;
+  background: var(--ivory);
+  color: var(--ink);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .scroll-progress {
   position: fixed;
   top: 0;

@@ -3,7 +3,7 @@ name: Deploy GitHub Pages
 on:
   push:
     branches:
-      - main
+      - codex/redesign-v2
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          PAGES_PREVIEW: 'true'
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

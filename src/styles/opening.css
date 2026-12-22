@@ -139,7 +139,7 @@ p {
   margin-top: 0;
 }
 
-.brand-name {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -298,7 +298,7 @@ p {
   display: flex;
   width: max-content;
   align-items: center;
-  animation: ticker 24s linear infinite;
+  animation: ticker 32s linear infinite;
 }
 
 .kinetic-group {
@@ -306,27 +306,35 @@ p {
   min-width: 100vw;
   flex: 0 0 auto;
   align-items: center;
-  justify-content: space-around;
-  gap: 18px;
-  padding: 9px 18px;
+  padding: 0;
 }
 
 .kinetic-group span {
-  font-size: 0.83rem;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex: 1 0 140px;
+  min-width: 140px;
+  height: 42px;
+  font: 900 1.15rem var(--display);
+  text-transform: uppercase;
 }
 
-.kinetic-group i {
-  display: grid;
-  width: 23px;
-  height: 23px;
-  place-items: center;
-  border: 1px solid var(--line);
-  color: var(--accent);
-  border-radius: 50%;
-  font-size: 0.58rem;
-  font-style: normal;
-  font-weight: 900;
+.kinetic-group span::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-group span { min-width: 0; flex-basis: 0; }
+  .kinetic-group span:nth-child(n + 4),
+  .kinetic-group span:nth-child(3)::after { display: none; }
 }
 
 .contact p {

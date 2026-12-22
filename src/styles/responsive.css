@@ -101,3 +101,37 @@
     grid-row: auto;
   }
 }
+
+@media (min-width: 621px) {
+  .still-frame:last-child img { object-position: center 24%; }
+}
+
+@media (max-width: 319px) {
+  .brand img { width: 60px; }
+  nav { gap: 7px; }
+  .hero-actions { display: grid; }
+  .filter-bar { justify-content: start; column-gap: 14px; }
+  .film-collection { grid-template-columns: 1fr; }
+  .comparison-controls,
+  .comparison-controls [role="group"] { gap: 5px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  html { scroll-padding-top: 12px; }
+  .site-header { position: absolute; padding-block: 6px; }
+  .brand img { width: 90px; height: 38px; }
+  .hero { padding-block: 54px 4px; min-height: 100svh; }
+  .hero-content .eyebrow { margin-bottom: 6px; }
+  .slogan-title { font-size: 3.75rem; margin-bottom: 12px; }
+  .hero-panel { margin-top: 10px; padding-top: 4px; }
+  .hero-actions a { min-height: 42px; padding-block: 8px; }
+  .stills-grid { grid-template-rows: repeat(2, 270px); }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  .slogan-title { font-size: 3rem; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 620px) {
+  .stills-grid { grid-template-rows: repeat(3, 90svh); }
+}

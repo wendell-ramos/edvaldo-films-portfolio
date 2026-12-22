@@ -34,7 +34,6 @@
     animation: opening-rise 250ms ease-out;
   }
 
-  .campaign svg,
   .contact .primary-button svg,
   .result-links svg,
   .player-toolbar button,
@@ -42,7 +41,6 @@
     transition: transform 200ms ease, color 200ms, background 200ms, border-color 200ms;
   }
 
-  .campaign:is(:hover, :focus-visible) svg,
   .contact .primary-button:is(:hover, :focus-visible) svg,
   .result-links a:is(:hover, :focus-visible) svg {
     transform: translate(3px, -3px);

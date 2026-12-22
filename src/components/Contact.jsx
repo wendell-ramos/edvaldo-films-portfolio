@@ -35,15 +35,18 @@ export default function Contact() {
         <a className="footer-logo" href="#top" aria-label="Voltar ao início">
           <img src={logo} alt="Edvaldo Films" width="106" height="48" />
         </a>
-        <span>Desenvolvido por</span>
-        <a
-          href="https://wendell-ramos.github.io/portfolio-wendell-ramos/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Wendell Ramos
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+        <span className="copyright">© 2026 Edvaldo Films. Todos os direitos reservados.</span>
+        <span className="developer-credit">
+          Desenvolvido por{' '}
+          <a
+            href="https://wendell-ramos.github.io/portfolio-wendell-ramos/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Wendell Ramos
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </span>
       </footer>
     </>
   );
