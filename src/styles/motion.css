@@ -21,8 +21,7 @@
     animation: open-frame 700ms cubic-bezier(.22,.75,.25,1) var(--delay, 0ms) backwards;
   }
 
-  .work-heading.is-visible ~ .film-grid video,
-  .service-layout img {
+  .work-heading.is-visible ~ .film-grid video {
     animation: open-frame 360ms cubic-bezier(.22,.75,.25,1) backwards;
   }
 

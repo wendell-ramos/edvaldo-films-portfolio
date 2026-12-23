@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Instagram, Pause, Play, Volume2, VolumeX } fro
 import { budgetUrl, opening, instagramUrl, logo } from '../data/portfolio';
 import { canAutoplay } from '../hooks/media';
 
-export default function Hero({ activeSection }) {
+export default function Hero({ activeSection, playerOpen }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -12,17 +12,25 @@ export default function Hero({ activeSection }) {
 
   useEffect(() => {
     setRequested(canAutoplay());
+  }, []);
+
+  useEffect(() => {
+    if (playerOpen) {
+      setInView(false);
+      return;
+    }
+    // Recheck visibility after a direct project link returns to the gallery.
     const video = videoRef.current;
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry.intersectionRatio >= 0.25);
     }, { threshold: 0.25 });
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [playerOpen]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!inView || !requested) {
+    if (!inView || !requested || playerOpen) {
       video.pause();
       return;
     }
@@ -31,7 +39,7 @@ export default function Hero({ activeSection }) {
       if (!cancelled) setRequested(false);
     });
     return () => { cancelled = true; };
-  }, [inView, requested]);
+  }, [inView, requested, playerOpen]);
 
   const playbackLabel = playing ? 'Pausar abertura' : 'Reproduzir abertura';
   const soundLabel = muted ? 'Ativar som' : 'Silenciar';
@@ -45,7 +53,7 @@ export default function Hero({ activeSection }) {
         </a>
         <nav aria-label="Navegação principal">
           <a href="#works" aria-current={activeSection === 'works' ? 'location' : undefined}>Trabalhos</a>
-          <a href="#process" aria-current={activeSection === 'process' ? 'location' : undefined}>Processo</a>
+          <a href="#services" aria-current={activeSection === 'services' ? 'location' : undefined}>Serviços</a>
           <a href="#contact" aria-current={activeSection === 'contact' ? 'location' : undefined}>Contato</a>
         </nav>
       </header>

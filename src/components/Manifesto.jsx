@@ -24,11 +24,6 @@ export default function Manifesto() {
       </div>
       <figure>
         <img src={manifesto.image} alt="Duas pessoas de mãos dadas à beira-mar" loading="lazy" />
-        <figcaption>
-          <span>Criar</span>{' '}
-          <span>Registrar</span>{' '}
-          <span>Marcar</span>
-        </figcaption>
       </figure>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Play } from 'lucide-react';
 import { filters, projects } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
@@ -59,12 +59,45 @@ function Film({ project, featured, onOpen }) {
   );
 }
 
-export default function Projects() {
-  const [filter, setFilter] = useState('Todos');
-  const [index, setIndex] = useState(null);
+export default function Projects({ filter, setFilter, selected, setSelected }) {
   const films = projects.filter((film) =>
     filter === 'Todos' || film.category === filter || film.tags?.includes(filter)
   );
+  const playlist = films.includes(selected) ? films : projects;
+  const index = playlist.indexOf(selected);
+
+  useEffect(() => {
+    function syncLocation() {
+      setSelected(projects.find(film => location.hash === '#projeto/' + film.slug) ?? null);
+    }
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('hashchange', syncLocation);
+    return () => {
+      window.removeEventListener('popstate', syncLocation);
+      window.removeEventListener('hashchange', syncLocation);
+    };
+  }, [setSelected]);
+
+  function showFilm(film) {
+    // One history entry per player session, even after stepping through films.
+    const hash = '#projeto/' + film.slug;
+    if (selected) history.replaceState(history.state, '', hash);
+    else history.pushState({ fromGallery: true }, '', hash);
+    setSelected(film);
+  }
+
+  function closeFilm() {
+    if (history.state?.fromGallery) {
+      history.back();
+      return;
+    }
+    history.replaceState(null, '', '#works');
+    const gallery = document.getElementById('works');
+    gallery.scrollIntoView({ behavior: 'instant' });
+    setSelected(null);
+    requestAnimationFrame(() => gallery.focus({ preventScroll: true }));
+  }
 
   return (
     <section className="work-section section-shell" id="works" tabIndex={-1} aria-labelledby="works-title">
@@ -81,17 +114,20 @@ export default function Projects() {
           ))}
         </div>
       </div>
+      <span className="visually-hidden" role="status">
+        {filter}: {films.length === 1 ? '1 filme' : films.length + ' filmes'}
+      </span>
       <div className={filter === 'Todos' ? 'film-grid film-collection' : 'film-grid'} key={filter}>
-        {films.map((project, position) => (
-          <Film project={project} featured={films.length === 1} key={project.video} onOpen={() => setIndex(position)} />
+        {films.map((project) => (
+          <Film project={project} featured={films.length === 1} key={project.video} onOpen={() => showFilm(project)} />
         ))}
       </div>
-      {index !== null && (
+      {selected && (
         <ProjectModal
-          films={films}
+          films={playlist}
           index={index}
-          onStep={(step) => setIndex((current) => (current + step + films.length) % films.length)}
-          onClose={() => setIndex(null)}
+          onStep={(step) => showFilm(playlist[(index + step + playlist.length) % playlist.length])}
+          onClose={closeFilm}
         />
       )}
     </section>

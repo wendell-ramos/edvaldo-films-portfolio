@@ -5,7 +5,7 @@ export function useScrollProgress() {
   const [activeSection, setActiveSection] = useState(null);
 
   useEffect(() => {
-    const sections = ['works', 'process', 'contact'].map((id) => document.getElementById(id));
+    const sections = ['works', 'services', 'contact'].map((id) => document.getElementById(id));
     let frame;
     const updateProgress = () => {
       frame = null;

@@ -298,7 +298,7 @@ p {
   display: flex;
   width: max-content;
   align-items: center;
-  animation: ticker 32s linear infinite;
+  animation: ticker 42s linear infinite;
 }
 
 .kinetic-group {
@@ -317,7 +317,7 @@ p {
   flex: 1 0 140px;
   min-width: 140px;
   height: 42px;
-  font: 900 1.15rem var(--display);
+  font: 700 0.875rem 'DM Sans', sans-serif;
   text-transform: uppercase;
 }
 
@@ -325,8 +325,8 @@ p {
   content: "";
   position: absolute;
   right: -3px;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   transform: rotate(45deg);
   background: var(--accent);
 }

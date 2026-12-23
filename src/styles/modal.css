@@ -104,6 +104,42 @@ html:has(.project-modal[open]) {
   font-size: 0.82rem;
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.project-actions .primary-button {
+  min-height: 44px;
+  padding: 10px;
+  gap: 5px;
+  font-size: 0.83rem;
+}
+
+.project-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.project-actions button:is(:hover, :focus-visible) { color: var(--accent); }
+.project-actions [role="status"]:empty { position: absolute; }
+.project-actions span, .project-actions input {
+  width: 100%;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.project-actions input { background: var(--ink); border: 1px solid var(--line); padding: 10px; }
+
 @media (max-width: 1024px) and (orientation: portrait) {
   .project-modal, .project-modal.is-landscape {
     width: 100%;

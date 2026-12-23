@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { ArrowUp, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { capela, clients, services, timeline } from '../data/portfolio';
 
 function FilmResult() {
@@ -28,26 +28,29 @@ function FilmResult() {
   }, []);
 
   return (
-    <div className="film-result">
-      <p className="section-kicker">Capela de Esperança</p>
-      <strong ref={counter}>
-        {value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mil
-      </strong>
-      <p>visualizações no filme aéreo da Capela de Esperança, no Agreste paraibano.</p>
+    <article className="film-result" aria-labelledby="capela-title">
+      <p className="section-kicker">Filme aéreo · Agreste paraibano</p>
+      <h2 id="capela-title">Capela de Esperança</h2>
+      <div className="film-metric">
+        <strong ref={counter} aria-hidden="true">
+          {value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mil
+        </strong>
+        <span className="visually-hidden">{capela.viewsInThousands.toLocaleString('pt-BR')} mil </span>
+        <span>visualizações no Instagram</span>
+      </div>
       <div className="result-links">
         <a href={capela.film} target="_blank" rel="noreferrer">
           Assistir ao filme <ArrowUpRight size={17} aria-hidden="true" />
         </a>
-        <a href={capela.source} target="_blank" rel="noreferrer">Dados da Edvaldo Films</a>
+        <a href={capela.source} target="_blank" rel="noreferrer">Fonte: Edvaldo Films</a>
       </div>
-    </div>
+    </article>
   );
 }
 
-export default function Services() {
+export default function Services({ onFilter }) {
   const [selected, setSelected] = useState(0);
   const [expanded, setExpanded] = useState(true);
-  const current = services[selected];
 
   return (
     <>
@@ -55,14 +58,19 @@ export default function Services() {
         <p className="section-kicker">Serviços</p>
         <h2 id="services-title">O que fazemos</h2>
         <div className="service-layout">
-          <img key={current.image} src={current.image} alt={current.alt} loading="lazy" />
+          <div className="service-images">
+            {services.map(({ image, alt, position }, index) => (
+              <img key={image} src={image} alt={alt} loading="lazy" aria-hidden={index !== selected}
+                style={{ objectPosition: position }} />
+            ))}
+          </div>
           <div className="service-list">
-            {services.map(({ title, copy }, index) => {
+            {services.map(({ title, copy, filter, behindScenes }, index) => {
               const active = expanded && selected === index;
               const Icon = active ? Minus : Plus;
               return (
-                <div key={title}>
-                  <h3>
+                <Fragment key={title}>
+                  <h3 style={{ gridRow: index + 1 + Number(index > selected) }}>
                     <button type="button" aria-expanded={active}
                       aria-controls={`service-${index}`} onClick={() => {
                         setSelected(index);
@@ -73,8 +81,19 @@ export default function Services() {
                       <Icon size={20} aria-hidden="true" />
                     </button>
                   </h3>
-                  <p id={`service-${index}`} hidden={!active}>{copy}</p>
-                </div>
+                  <div id={`service-${index}`} className="service-detail" hidden={!expanded}
+                    aria-hidden={!active} style={{ gridRow: selected + 2 }}>
+                    <p>{copy}</p>
+                    {filter && (
+                      <a href="#works" onClick={() => onFilter(filter)}>
+                        Ver trabalhos relacionados <ArrowUp size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                    {behindScenes && (
+                      <a href="#bastidores">Ver bastidores <ArrowUp size={16} aria-hidden="true" /></a>
+                    )}
+                  </div>
+                </Fragment>
               );
             })}
           </div>
@@ -83,7 +102,7 @@ export default function Services() {
 
       <section className="process section-shell" id="process">
         <div className="section-heading" data-reveal>
-          <p className="section-kicker">Processo</p>
+          <p className="section-kicker">Da ideia à entrega</p>
           <h2>Como trabalhamos</h2>
         </div>
         <ol className="timeline">
@@ -99,7 +118,7 @@ export default function Services() {
 
       <section className="clients section-shell" id="clientes" aria-label="Clientes e resultados">
         <div>
-          <h2 className="section-kicker">Quem já confiou</h2>
+          <h2 className="section-kicker">Quem já filmou com a gente</h2>
           <ul>{clients.map((client) => <li key={client}>{client}</li>)}</ul>
         </div>
         <FilmResult />

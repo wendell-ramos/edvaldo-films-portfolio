@@ -9,7 +9,7 @@ const views = [
   ['Resultado', 0],
 ];
 
-export default function BehindScenes() {
+export default function BehindScenes({ playerOpen }) {
   const [stage, nearby] = useNearbyMedia();
   const [split, setSplit] = useState(50);
   const [visible, setVisible] = useState(false);
@@ -25,7 +25,7 @@ export default function BehindScenes() {
   }, [stage]);
 
   useEffect(() => {
-    if (!visible || !playing) return;
+    if (!visible || !playing || playerOpen) return;
     const [camera, film] = stage.current.querySelectorAll('video');
     let active = true;
     Promise.all([camera.play(), film.play()]).catch(() => {
@@ -45,12 +45,12 @@ export default function BehindScenes() {
       camera.pause();
       film.pause();
     };
-  }, [visible, playing, stage]);
+  }, [visible, playing, stage, playerOpen]);
 
   const action = playing ? 'Pausar comparação' : 'Reproduzir comparação';
 
   return (
-    <section className="making-section" id="bastidores" aria-labelledby="making-title">
+    <section className="making-section" id="bastidores" tabIndex={-1} aria-labelledby="making-title">
       <div className="section-shell">
         <div className="making-heading" data-reveal>
           <div>
@@ -76,6 +76,10 @@ export default function BehindScenes() {
             value={split}
             onChange={(event) => setSplit(event.target.valueAsNumber)}
           />
+          <div className="comparison-labels" aria-hidden="true">
+            <div><span>Bastidor</span></div>
+            <div><span>Resultado</span></div>
+          </div>
           <div className="divider" aria-hidden="true">
             <ChevronsLeftRight size={24} />
           </div>

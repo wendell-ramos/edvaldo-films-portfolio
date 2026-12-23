@@ -46,9 +46,16 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 800px) {
+  .timeline { grid-template-columns: 1fr; }
+  .timeline li { padding: 0 0 28px 52px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline span { position: absolute; left: 0; top: 0; }
+  .timeline h3 { margin-top: 0; line-height: 36px; }
+  .timeline li:not(:last-child)::after {
+    inset: 44px auto 8px 18px;
+    width: 1px;
+    height: auto;
   }
 }
 
@@ -64,6 +71,8 @@
 }
 
 @media (max-width: 620px) {
+  html { scroll-padding-top: 0; }
+
   .site-header {
     position: absolute;
   }
@@ -86,10 +95,6 @@
   .contact-actions a,
   .contact-actions span {
     width: 100%;
-  }
-
-  .timeline {
-    grid-template-columns: 1fr;
   }
 
   .stills-grid {

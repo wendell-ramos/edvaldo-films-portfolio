@@ -10,7 +10,7 @@ export default function Contact() {
             <p className="section-kicker">Orçamentos</p>
             <h2 id="contact-title">Vamos filmar<br />a sua história<span>?</span></h2>
             <a className="primary-button" href={budgetUrl} target="_blank" rel="noreferrer">
-              Solicitar orçamento
+              Pedir orçamento
               <ArrowUpRight size={19} aria-hidden="true" />
             </a>
           </div>
@@ -35,11 +35,11 @@ export default function Contact() {
         <a className="footer-logo" href="#top" aria-label="Voltar ao início">
           <img src={logo} alt="Edvaldo Films" width="106" height="48" />
         </a>
-        <span className="copyright">© 2026 Edvaldo Films. Todos os direitos reservados.</span>
+        <span className="copyright">© 2027 Edvaldo Films. Todos os direitos reservados.</span>
         <span className="developer-credit">
           Desenvolvido por{' '}
           <a
-            href="https://wendell-ramos.github.io/portfolio-wendell-ramos/"
+            href="https://wendellramos.com.br/"
             target="_blank"
             rel="noreferrer"
           >

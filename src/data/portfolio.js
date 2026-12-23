@@ -6,6 +6,7 @@ export const budgetUrl = 'https://meuslinks.rec.br/orcamento/edvaldo-films';
 export const projects = [
   {
     title: 'Orla de João Pessoa',
+    slug: 'orla-de-joao-pessoa',
     type: 'Captação aérea',
     category: 'Drone',
     year: '2026',
@@ -19,6 +20,7 @@ export const projects = [
   },
   {
     title: 'Estética automotiva',
+    slug: 'estetica-automotiva',
     type: 'Comercial',
     category: 'Publicidade',
     year: '2026',
@@ -31,6 +33,7 @@ export const projects = [
   },
   {
     title: 'Finanças em pauta',
+    slug: 'financas-em-pauta',
     type: 'Vídeo corporativo',
     category: 'Reels',
     year: '2026',
@@ -44,6 +47,7 @@ export const projects = [
   },
   {
     title: 'Monster no setup',
+    slug: 'monster-no-setup',
     type: 'Publi de produto',
     category: 'Publicidade',
     tags: ['Lifestyle'],
@@ -57,6 +61,7 @@ export const projects = [
   },
   {
     title: 'Gestão em foco',
+    slug: 'gestao-em-foco',
     type: 'Conteúdo profissional',
     category: 'Reels',
     year: '2026',
@@ -69,6 +74,7 @@ export const projects = [
   },
   {
     title: 'Território e propriedade',
+    slug: 'territorio-e-propriedade',
     type: 'Drone institucional',
     category: 'Drone',
     year: '2026',
@@ -77,7 +83,7 @@ export const projects = [
     poster: './media/aereo-institucional.jpg',
     orientation: 'landscape',
     description:
-      'Percurso aéreo entre estrada, área verde e propriedade, conectando localização, entorno e estrutura.',
+      'O drone acompanha a estrada, atravessa a área verde e revela a propriedade vista do alto.',
     result: 'As imagens mostram o acesso e os limites da propriedade, detalhes difíceis de perceber do chão.',
   },
 ];
@@ -85,14 +91,17 @@ export const projects = [
 export const services = [
   {
     title: 'Filmes publicitários',
-    copy: 'Campanhas e lançamentos que mostram o produto em uso, do primeiro detalhe à cena final.',
+    filter: 'Publicidade',
+    copy: 'Comerciais para campanhas e lançamentos que mostram o produto em uso e destacam seus diferenciais.',
     image: './media/comercial-automotivo.jpg',
     alt: 'Carro em uma loja de estética automotiva',
   },
   {
     title: 'Institucionais',
+    filter: 'Reels',
     copy: 'Entrevistas e cenas da rotina de empresas, prefeituras e instituições para apresentar quem faz o trabalho e como ele acontece.',
     image: './media/still-corporativo.webp',
+    position: 'center 25%',
     alt: 'Retrato profissional em uma sala de reunião',
   },
   {
@@ -103,31 +112,31 @@ export const services = [
   },
   {
     title: 'Imagens aéreas',
-    copy: 'Planos de drone que situam o espectador, revelando a relação entre a paisagem, a arquitetura e o movimento da cidade.',
+    filter: 'Drone',
+    copy: 'Do litoral ao interior, mostramos a localização, os acessos e o entorno de cada lugar em planos de drone.',
     image: './media/aereo-litoral.jpg',
     alt: 'Vista aérea da orla de João Pessoa',
   },
   {
     title: 'Conteúdo para marcas',
+    filter: 'Lifestyle',
     copy: 'Reels e séries para redes sociais que aproximam os produtos do cotidiano de quem os usa.',
     image: './media/setup-lifestyle.jpg',
     alt: 'Detalhe de uma lata de energético em um setup gamer',
   },
   {
     title: 'Making of e eventos',
-    copy: 'Cobertura de eventos e registros de bastidores, da preparação da equipe aos momentos que o público vê.',
+    behindScenes: true,
+    copy: 'Da montagem à reação do público, registramos o evento e o trabalho de quem o faz acontecer.',
     image: './media/ensaio-camera.jpg',
     alt: 'Câmera em movimento durante uma gravação na areia',
   },
 ];
 
 export const timeline = [
-  ['01', 'Briefing', 'Definimos o objetivo do filme, o público e onde ele será exibido.'],
-  ['02', 'Roteiro', 'Organizamos a história em cenas e planejamos os enquadramentos.'],
-  ['03', 'Pré-produção', 'Escolhemos as locações, reunimos a equipe e planejamos as diárias de gravação.'],
-  ['04', 'Filmagem', 'Dirigimos as cenas e captamos imagem e som no set.'],
-  ['05', 'Pós-produção', 'Montamos o filme e ajustamos ritmo, cor e som.'],
-  ['06', 'Entrega', 'Finalizamos as versões nos formatos combinados para cada tela.'],
+  ['01', 'Planejamento', 'Definimos o público e os canais de exibição. Com isso em mente, escrevemos o roteiro e escolhemos as locações.'],
+  ['02', 'Produção', 'No set, dirigimos as cenas e captamos imagem e som, dos detalhes de um produto aos planos abertos de drone.'],
+  ['03', 'Finalização', 'Na edição, definimos o ritmo do filme, ajustamos a cor e o som e entregamos as versões para cada tela.'],
 ];
 
 export const clients = ['Lamar Maison', 'Saint Germain', 'Prefeitura de Esperança', 'Nuntra Fitness'];
