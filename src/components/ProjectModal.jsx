@@ -106,6 +106,7 @@ export default function ProjectModal({ films, index, onStep, onClose }) {
           src={project.video}
           poster={project.poster}
           controls
+          controlsList="nodownload"
           autoPlay
           muted
           playsInline

@@ -8,5 +8,13 @@ dist/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
 /IMG_0384.MOV
 /IMG_0385.MOV
